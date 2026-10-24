@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel,HttpUrl
 from typing import Literal
 
 """
@@ -26,9 +26,9 @@ HttpMethod = Literal[
     "OPTIONS",
 ]
 
-class Request(BaseModel):
+class APIRequest(BaseModel):
     method: HttpMethod
-    url:HttpMethod
+    url:HttpUrl
     headers:dict[str,str]| None=None # key value pairs and none means optional
     query_params:dict[str,str]| None=None
     body:str|None=None

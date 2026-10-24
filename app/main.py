@@ -1,8 +1,10 @@
 from fastapi import FastAPI
 
+from app.api.routes import router
+
 app = FastAPI(title="GETMan API")
 
 
-@app.get("/")
-def health_check():
-    return {"status": "ok"}
+app.include_router(router=router)
+
+
