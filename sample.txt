@@ -1,0 +1,29 @@
+GETTTT
+
+{
+  "method": "GET",
+  "url": "https://httpbin.org/get",
+  "headers": {
+    "Accept": "application/json"
+  },
+  "query_params": {
+    "page": "1",
+    "limit": "10"
+  },
+  "body": null,
+  "content_type": null
+}
+
+
+POST
+
+{
+  "method": "POST",
+  "url": "https://httpbin.org/post",
+  "headers": {
+    "Accept": "application/json"
+  },
+  "query_params": {},
+  "body": "{\"name\":\"test\"}",
+  "content_type": "application/json"
+}

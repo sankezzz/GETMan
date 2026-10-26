@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GETMan</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="mark">G</span><div><h1>GETMan</h1><p>API request workspace</p></div></div>
+      <span class="status"><i></i> Local</span>
+    </header>
+    <section class="grid">
+      <article class="panel request-panel">
+        <div class="heading"><div><small>REQUEST</small><h2>Send an API request</h2></div><kbd>⌘ ↵</kbd></div>
+        <form id="request-form">
+          <div class="url-row"><select id="method"><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option><option>HEAD</option><option>OPTIONS</option></select><input id="url" type="url" value="https://httpbin.org/get" required><button id="send" type="submit">Send ↗</button></div>
+          <nav class="tabs"><button type="button" class="active" data-tab="params">Params</button><button type="button" data-tab="headers">Headers</button><button type="button" data-tab="body">Body</button></nav>
+          <div class="tab-panel active" data-panel="params"><label>Query parameters <span>JSON object</span></label><textarea id="params">{
+  "page": "1"
+}</textarea></div>
+          <div class="tab-panel" data-panel="headers"><label>Request headers <span>JSON object</span></label><textarea id="headers">{
+  "Accept": "application/json"
+}</textarea></div>
+          <div class="tab-panel" data-panel="body"><label>Request body <span>Raw text or JSON</span></label><textarea id="body" placeholder="{\n  &quot;name&quot;: &quot;GETMan&quot;\n}"></textarea><label>Content type</label><input id="content-type" value="application/json"></div>
+        </form>
+      </article>
+      <article class="panel response-panel">
+        <div class="heading"><div><small>RESPONSE</small><h2 id="response-title">Ready when you are</h2></div><span id="response-meta">No request sent</span></div>
+        <div id="response-viewer" class="viewer"><div class="empty"><b>⌁</b><p>Your response will appear here.</p><span>Send a request to inspect the result.</span></div></div>
+      </article>
+    </section>
+  </main>
+  <script src="/assets/app.js"></script>
+</body>
+</html>

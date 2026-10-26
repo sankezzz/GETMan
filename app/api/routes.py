@@ -17,11 +17,11 @@ from app.services.curl_executor import execute_curl
 
 router=APIRouter()
 
-@router.get("/")
+@router.get("/health")
 def health_check():
     return {"status": "ok"}
 
-@router.post("/requests",response_class=CurlResponse)
+@router.post("/requests",response_model=CurlResponse)
 async def create_request(request:APIRequest)  -> CurlResponse:
     command=build_curl_command(request)
     result=await execute_curl(command)
