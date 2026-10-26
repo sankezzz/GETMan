@@ -12,15 +12,24 @@ we need to scale here on - and we need to keep an concurrency limit to how much 
 
 import asyncio
 
+
+"""here we are introducing semaphores - that way we can restirict how many processes can use - the resource at the same time  """
+
+MAX_CONCURRENT_CURL = 10
+curl_semaphore = asyncio.Semaphore(MAX_CONCURRENT_CURL)
+
+
 async def execute_curl(
         command:list[str],
         timeout:float=20.0,
 ) -> dict:
-    process=await asyncio.create_subprocess_exec(
-        *command,  # * here helps expand the list into spearate operating system argyments - it does not combine into one commands which is helpful for security
-        stdout=asyncio.subprocess.PIPE,
-        stderr=asyncio.subprocess.PIPE,
-    )
+
+    async with curl_semaphore:
+        process=await asyncio.create_subprocess_exec(
+            *command,  # * here helps expand the list into spearate operating system argyments - it does not combine into one commands which is helpful for security
+            stdout=asyncio.subprocess.PIPE,
+            stderr=asyncio.subprocess.PIPE,
+        )
 
     try:
         stdout,stderr=await asyncio.wait_for(
@@ -45,3 +54,4 @@ async def execute_curl(
         "stdout": stdout.decode("utf-8", errors="replace"),
         "stderr": stderr.decode("utf-8", errors="replace"),
     }
+
