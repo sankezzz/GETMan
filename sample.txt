@@ -1,3 +1,8 @@
+docker build -t getman .
+docker run --rm -p 9000:9000 getman
+
+
+
 GETTTT
 
 {
