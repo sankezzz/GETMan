@@ -23,8 +23,6 @@ if __name__=="__main__":
     print(f"[PID:{os.getpid()} - main master process is starting...")
     print(f"inital shared variable { shared_variable}")
 
-    q=multiprocessing.Queue()
-
     p1=multiprocessing.Process(target=cpu_heavy,args=("Worker A", 30_000))
     p2=multiprocessing.Process(target=cpu_heavy,args=("Worker B", 30_000))
 
@@ -32,11 +30,6 @@ if __name__=="__main__":
 
     p1.start()
     p2.start() #linux leverages fork to clone the current process
-
-    #here we need to introduce ipc
-    result1=q.get()
-    result2=q.get()
-
 
     p1.join() #works exactly like waitos.getpid()() in c
 
@@ -48,8 +41,6 @@ if __name__=="__main__":
 
     print("Results after enabling queue")
     print(f"\n[PID: {os.getpid()}] Master Process received:")
-    print(f"Result 1: {result1}")
-    print(f"Result 2: {result2}")
 
 """
 Here one issue still arises which is the ipc is not htehre as both the processes increase the counter ontheir own and have no communicatio
