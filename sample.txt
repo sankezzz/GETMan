@@ -1,3 +1,19 @@
+#pulling up the alpine container to run C
+
+docker run --rm -it `
+  -p 9000:9000 `
+  -v "${PWD}:/workspace" `
+  -w /workspace `
+  alpine:latest sh
+
+  install shit
+
+  apk update
+  apk add build-base curl python3 py3-pip py3-virtualenv
+
+
+#to spin up the app container
+
 docker build -t getman .
 docker run --rm -p 9000:9000 getman
 

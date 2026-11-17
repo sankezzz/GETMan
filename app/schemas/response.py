@@ -5,4 +5,5 @@ class CurlResponse(BaseModel):
     return_code:int | None
     stdout:str
     stderr:str
+    http_status:int | None = None
 

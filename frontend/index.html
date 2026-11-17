@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GETMan</title>
-  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/style.css?v=20261117-2">
 </head>
 <body>
   <main class="shell">
     <header class="topbar">
-      <div class="brand"><span class="mark">G</span><div><h1>GETMan</h1><p>API request workspace</p></div></div>
+      <div class="brand"><span class="mark"><img src="/assets/img/logo.png" alt="GETMan cat logo"></span><div><h1>GETMan</h1><p>API request workspace</p></div></div>
       <span class="status"><i></i> Local</span>
     </header>
     <section class="grid">
@@ -24,15 +24,23 @@
           <div class="tab-panel" data-panel="headers"><label>Request headers <span>JSON object</span></label><textarea id="headers">{
   "Accept": "application/json"
 }</textarea></div>
-          <div class="tab-panel" data-panel="body"><label>Request body <span>Raw text or JSON</span></label><textarea id="body" placeholder="{\n  &quot;name&quot;: &quot;GETMan&quot;\n}"></textarea><label>Content type</label><input id="content-type" value="application/json"></div>
+          <div class="tab-panel" data-panel="body"><label>Request body <span>Raw text or JSON</span></label><textarea id="body" placeholder="{&#10;  &quot;name&quot;: &quot;GETMan&quot;&#10;}"></textarea><label>Content type</label><input id="content-type" value="application/json"></div>
         </form>
       </article>
       <article class="panel response-panel">
         <div class="heading"><div><small>RESPONSE</small><h2 id="response-title">Ready when you are</h2></div><span id="response-meta">No request sent</span></div>
-        <div id="response-viewer" class="viewer"><div class="empty"><b>⌁</b><p>Your response will appear here.</p><span>Send a request to inspect the result.</span></div></div>
+        <div id="response-viewer" class="viewer">
+          <div class="empty">
+            <img src="/assets/img/cat-hi.png" alt="Hi cat" class="empty-cat">
+            <p>Your response will appear here.</p>
+            <span>Send a request to see the magic happen!</span>
+          </div>
+        </div>
       </article>
     </section>
+
   </main>
-  <script src="/assets/app.js"></script>
+
+  <script src="/assets/app.js?v=20261117-2"></script>
 </body>
 </html>

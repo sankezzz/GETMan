@@ -25,7 +25,10 @@ def build_curl_command(request:APIRequest)-> list[str]:
 
     command = [
         "curl",
-        "-v",
+        "--silent",
+        "--show-error",
+        "--write-out",
+        "\n__GETMAN_HTTP_STATUS__:%{http_code}",
         "-X",
         request.method,
     ]
